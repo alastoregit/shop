@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вход — CLOTH</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="auth-page">
+  <div class="auth-box">
+    <a href="index.html" class="auth-logo">CLOTH</a>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchTab('login', this)">Войти</button>
+      <button class="auth-tab" onclick="switchTab('register', this)">Регистрация</button>
+    </div>
+
+    <div id="authError" class="auth-error"></div>
+
+    <!-- LOGIN -->
+    <div id="loginForm">
+      <div class="form-group">
+        <label class="form-label">Телефон</label>
+        <input type="tel" id="loginPhone" class="form-input" placeholder="+996 XXX XXX XXX" autocomplete="tel">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Пароль</label>
+        <div style="position:relative">
+          <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" autocomplete="current-password" style="padding-right:44px">
+          <button onclick="togglePass('loginPassword', this)" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;font-size:16px">👁</button>
+        </div>
+      </div>
+      <button class="auth-submit" onclick="doLogin()">Войти</button>
+      <p style="font-size:12px;color:rgba(255,255,255,.3);text-align:center;margin-top:16px">
+        Нет аккаунта? <a href="#" onclick="switchTab('register', document.querySelector('.auth-tab:last-child'))" style="color:rgba(255,255,255,.55);border-bottom:1px solid rgba(255,255,255,.2)">Зарегистрируйтесь</a>
+      </p>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="registerForm" style="display:none">
+      <div class="form-group">
+        <label class="form-label">Имя</label>
+        <input type="text" id="regFirst" class="form-input" placeholder="Алибек" autocomplete="given-name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Фамилия</label>
+        <input type="text" id="regLast" class="form-input" placeholder="Уметов" autocomplete="family-name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Телефон</label>
+        <input type="tel" id="regPhone" class="form-input" placeholder="+996 XXX XXX XXX" autocomplete="tel">
+      </div>
+      <div class="form-group" style="position:relative">
+        <label class="form-label">Пароль</label>
+        <div style="position:relative">
+          <input type="password" id="regPassword" class="form-input" placeholder="Минимум 6 символов" autocomplete="new-password" style="padding-right:44px">
+          <button onclick="togglePass('regPassword', this)" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;font-size:16px">👁</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email (необязательно)</label>
+        <input type="email" id="regEmail" class="form-input" placeholder="you@example.com" autocomplete="email">
+      </div>
+      <button class="auth-submit" onclick="doRegister()">Создать аккаунт</button>
+      <p style="font-size:12px;color:rgba(255,255,255,.3);text-align:center;margin-top:16px">
+        Уже есть аккаунт? <a href="#" onclick="switchTab('login', document.querySelector('.auth-tab:first-child'))" style="color:rgba(255,255,255,.55);border-bottom:1px solid rgba(255,255,255,.2)">Войти</a>
+      </p>
+    </div>
+
+    <div style="margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:center;gap:16px">
+      <a href="https://t.me/arbuzfreak" style="font-size:12px;color:rgba(255,255,255,.3);display:flex;align-items:center;gap:6px;transition:.2s" onmouseover="this.style.color='rgba(255,255,255,.7)'" onmouseout="this.style.color='rgba(255,255,255,.3)'">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        Поддержка в Telegram
+      </a>
+      <a href="https://wa.me/79289004089" style="font-size:12px;color:rgba(255,255,255,.3);display:flex;align-items:center;gap:6px;transition:.2s" onmouseover="this.style.color='rgba(255,255,255,.7)'" onmouseout="this.style.color='rgba(255,255,255,.3)'">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+function switchTab(tab, btn) {
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
+  hideError();
+}
+
+function showError(msg) {
+  const el = document.getElementById('authError');
+  el.textContent = msg;
+  el.classList.add('show');
+}
+function hideError() {
+  document.getElementById('authError').classList.remove('show');
+}
+
+function togglePass(inputId, btn) {
+  const input = document.getElementById(inputId);
+  input.type = input.type === 'password' ? 'text' : 'password';
+  btn.style.opacity = input.type === 'text' ? '0.7' : '0.3';
+}
+
+async function doLogin() {
+  hideError();
+  const phone    = document.getElementById('loginPhone').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  if (!phone || !password) { showError('Заполните все поля'); return; }
+  try {
+    const user = await apiFetch('/api/v1/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ phone, password }),
+    });
+    Auth.login(user);
+    redirect();
+  } catch (e) {
+    showError(e.message || 'Неверный номер или пароль');
+  }
+}
+
+async function doRegister() {
+  hideError();
+  const firstName = document.getElementById('regFirst').value.trim();
+  const lastName  = document.getElementById('regLast').value.trim();
+  const phone     = document.getElementById('regPhone').value.trim();
+  const password  = document.getElementById('regPassword').value;
+  const email     = document.getElementById('regEmail').value.trim();
+  if (!firstName || !phone || !password) { showError('Заполните обязательные поля'); return; }
+  if (password.length < 6) { showError('Пароль минимум 6 символов'); return; }
+  try {
+    const user = await apiFetch('/api/v1/auth/register', {
+      method: 'POST',
+      body: JSON.stringify({ firstName, lastName, phone, password, email }),
+    });
+    Auth.login(user);
+    redirect();
+  } catch (e) {
+    showError(e.message || 'Ошибка регистрации');
+  }
+}
+
+function redirect() {
+  const next = new URLSearchParams(location.search).get('next');
+  window.location.href = next === 'cart' ? 'cart.html' : 'index.html';
+}
+
+// Если уже авторизован — редиректим
+if (Auth.isLoggedIn()) redirect();
+</script>
+</body>
+</html>

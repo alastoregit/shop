@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Корзина — CLOTH</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header" id="header">
+  <div class="header__inner">
+    <a href="index.html" class="logo">CLOTH</a>
+    <nav class="nav" id="nav">
+      <a href="catalog.html" class="nav__link">Каталог</a>
+      <a href="catalog.html?gender=men" class="nav__link">Мужское</a>
+      <a href="catalog.html?gender=women" class="nav__link">Женское</a>
+      <a href="#" class="nav__link nav__link--dropdown" id="catBtn">Категории <span class="arrow">▾</span></a>
+    </nav>
+    <div class="header__right">
+      <button class="icon-btn" onclick="openSearch()">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <a href="cart.html" class="icon-btn cart-icon">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <a href="auth.html" class="btn-outline" id="authBtn">Войти</a>
+      <button type="button" class="btn-outline btn-logout" id="logoutBtn" hidden onclick="Auth.logout()">Выйти</button>
+    </div>
+    <button class="burger" id="burger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="cat-dropdown" id="catDropdown">
+    <div class="cat-dropdown__inner">
+      <a href="catalog.html?cat=hoodies" class="cat-item">Худи</a>
+      <a href="catalog.html?cat=tshirts" class="cat-item">Футболки</a>
+      <a href="catalog.html?cat=shirts" class="cat-item">Рубашки</a>
+      <a href="catalog.html?cat=polo" class="cat-item">Поло</a>
+      <a href="catalog.html?cat=pants" class="cat-item">Штаны</a>
+      <a href="catalog.html?cat=jeans" class="cat-item">Джинсы</a>
+      <a href="catalog.html?cat=outerwear" class="cat-item">Верхняя одежда</a>
+      <a href="catalog.html?cat=shoes" class="cat-item">Обувь</a>
+      <a href="catalog.html?cat=underwear" class="cat-item">Нижнее белье</a>
+      <a href="catalog.html?cat=accessories" class="cat-item">Аксессуары</a>
+      <a href="catalog.html?cat=sale" class="cat-item cat-item--sale">Sale</a>
+    </div>
+  </div>
+</header>
+
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <input type="text" class="search-input" id="searchInput" placeholder="Поиск товаров...">
+    <button class="search-close" onclick="closeSearch()">✕</button>
+  </div>
+  <div class="search-results" id="searchResults"></div>
+</div>
+
+<main class="cart-page">
+  <div class="container">
+    <h1 class="cart-page__title">Корзина</h1>
+
+    <div id="cartEmpty" class="empty-state" style="display:none">
+      <div class="empty-state__icon">🛍️</div>
+      <div class="empty-state__title">Корзина пуста</div>
+      <div class="empty-state__text">Добавьте товары из каталога</div>
+      <a href="catalog.html" class="btn-primary" style="display:inline-flex">Перейти в каталог</a>
+    </div>
+
+    <div id="cartFilled" style="display:none">
+      <div class="cart-layout">
+        <!-- Items -->
+        <div>
+          <div id="cartItems"></div>
+        </div>
+        <!-- Summary -->
+        <div class="cart-summary">
+          <div class="cart-summary__title">Итого</div>
+          <div class="cart-summary__row">
+            <span>Товары (<span id="summaryCount">0</span> шт.)</span>
+            <span id="summarySubtotal">0 с</span>
+          </div>
+          <div class="cart-summary__row">
+            <span>Доставка</span>
+            <span style="color:var(--gray)">Уточняется</span>
+          </div>
+          <div class="cart-summary__row cart-summary__row--total">
+            <span>Итого</span>
+            <span class="cart-summary__val" id="summaryTotal">0 с</span>
+          </div>
+          <button class="btn-accent" style="margin-top:20px" onclick="checkout()">
+            Оформить заказ
+          </button>
+          <div class="cart-contacts">
+            <div class="cart-contacts__title">Есть вопросы?</div>
+            <a href="https://t.me/arbuzfreak">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              Telegram
+            </a>
+            <a href="https://wa.me/79289004089">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal">
+    <div class="modal__head">
+      <div class="modal__title">Оформление заказа</div>
+      <button class="modal__close" onclick="closeModal()">✕</button>
+    </div>
+    <div style="margin-bottom:20px;padding:16px;background:#f8f7f3;border-radius:4px">
+      <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--gray);margin-bottom:12px">Ваш заказ</div>
+      <div id="modalCartItems"></div>
+      <div style="display:flex;justify-content:space-between;padding-top:12px;margin-top:8px;border-top:1px solid var(--light);font-weight:600">
+        <span>Итого</span>
+        <span id="modalTotal"></span>
+      </div>
+    </div>
+
+    <p style="font-size:14px;color:#333;line-height:1.6;margin-bottom:20px">
+      Для оформления заказа, пожалуйста, напишите нашему администратору в WhatsApp или Telegram —
+      мы подтвердим наличие и рассчитаем доставку. Состав корзины автоматически подставится в поле ввода
+      сообщения. Если вдруг этого не произойдёт (бывает в некоторых версиях Telegram) — текст заказа уже
+      скопирован в буфер обмена, просто вставьте его (Ctrl+V / Cmd+V) в чат.
+    </p>
+
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <a id="waOrderBtn" href="#"
+         style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;background:#25d366;color:#fff;border-radius:4px;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.5px">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        Написать в WhatsApp
+      </a>
+      <a id="tgOrderBtn" href="#" onclick="copyOrderText()"
+         style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;background:#0088cc;color:#fff;border-radius:4px;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.5px">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        Написать в Telegram
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2026 CLOTH. Все права защищены.</p>
+      <div class="payment-icons"></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Мобильное меню для страницы Каталог
+  const burgerBtn = document.getElementById('burger');
+  const mobileNav = document.getElementById('nav');
+  const catBtn = document.getElementById('catBtn');
+  const catDrop = document.getElementById('catDropdown');
+
+  function closeMobileMenu() {
+    if (mobileNav) mobileNav.classList.remove('open');
+    if (catDrop) catDrop.classList.remove('open');
+  }
+
+  // Кнопка бургер (открыть/закрыть)
+  burgerBtn?.addEventListener('click', () => {
+    if (mobileNav?.classList.contains('open')) {
+      closeMobileMenu();
+    } else {
+      closeMobileMenu(); 
+      mobileNav?.classList.add('open'); 
+    }
+  });
+
+  // Кнопка "Категории" (скрывает основной список, показывает подменю)
+  catBtn?.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const isOpen = catDrop?.classList.contains('open');
+    closeMobileMenu(); // Закрываем всё
+    
+    if (!isOpen) {
+      mobileNav?.classList.add('open'); // Оставляем черный фон открытым
+      catDrop?.classList.add('open');       // Показываем категории
+    }
+  });
+
+  // Обычные ссылки (Каталог, Мужское, Женское, О нас) - просто закрывают меню
+  mobileNav?.querySelectorAll('.nav__link:not(.nav__link--dropdown)').forEach(link => {
+    link.addEventListener('click', closeMobileMenu);
+  });
+</script>
+
+<script src="app.js"></script>
+<script>
+const ADMIN_WHATSAPP = '79289004089';
+const ADMIN_TELEGRAM = 'arbuzfreak';
+
+function renderCart() {
+  const items = Cart.get();
+  if (!items.length) {
+    document.getElementById('cartEmpty').style.display = 'block';
+    document.getElementById('cartFilled').style.display = 'none';
+    return;
+  }
+  document.getElementById('cartEmpty').style.display = 'none';
+  document.getElementById('cartFilled').style.display = 'block';
+
+  const bgColors = ['#d0ccc4','#c8ccd0','#ccc4c0','#c4c8cc','#d0c8cc'];
+  document.getElementById('cartItems').innerHTML = items.map((item, i) => {
+    const imgStyle = item.image
+      ? `background:url('${item.image}') center/cover`
+      : `background:${bgColors[i % bgColors.length]}`;
+    const sizeLabel = item.size ? item.size : 'Один размер';
+    return `
+    <div class="cart-item">
+      <div class="cart-item__img">
+        <div style="width:100%;height:100%;${imgStyle}"></div>
+      </div>
+      <div>
+        <div class="cart-item__name">${item.name}</div>
+        <div class="cart-item__size">Размер: ${sizeLabel}</div>
+        <div class="qty-control" style="display:inline-flex">
+          <button class="qty-btn" onclick="changeQty('${item.key}', -1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty('${item.key}', 1)">+</button>
+        </div>
+      </div>
+      <div class="cart-item__actions">
+        <div class="cart-item__price">${(item.price * item.qty).toLocaleString('ru')} с</div>
+        <button class="remove-btn" onclick="removeItem('${item.key}')">Удалить</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('summaryCount').textContent = Cart.count();
+  document.getElementById('summarySubtotal').textContent = Cart.total().toLocaleString('ru') + ' с';
+  document.getElementById('summaryTotal').textContent = Cart.total().toLocaleString('ru') + ' с';
+}
+
+async function changeQty(key, delta) {
+  const item = Cart.get().find(i => i.key === key);
+  if (!item) return;
+  await Cart.setQty(item.productId, item.size, item.qty + delta);
+  renderCart();
+}
+
+async function removeItem(key) {
+  const item = Cart.get().find(i => i.key === key);
+  if (!item) return;
+  await Cart.remove(item.productId, item.size);
+  renderCart();
+}
+
+function buildOrderMessage() {
+  const items = Cart.get();
+  const lines = items.map((i, idx) => {
+    const sizePart = i.size ? `, размер: ${i.size}` : '';
+    return `${idx + 1}. ${i.name}${sizePart} — ${i.qty} шт. × ${i.price.toLocaleString('ru')} с = ${(i.price * i.qty).toLocaleString('ru')} с`;
+  });
+  return `Здравствуйте, хотел бы оформить заказ. Моя корзина:\n${lines.join('\n')}\n\nИтого: ${Cart.total().toLocaleString('ru')} с`;
+}
+
+function checkout() {
+  if (!Auth.isLoggedIn()) {
+    sessionStorage.setItem('pendingAction', 'checkout');
+    window.location.href = 'auth.html?next=cart';
+    return;
+  }
+  const items = Cart.get();
+  if (!items.length) { showToast('Корзина пуста', 'error'); return; }
+
+  document.getElementById('modalCartItems').innerHTML = items.map(i =>
+    `<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
+      <span>${i.name} × ${i.qty} (${i.size || 'один размер'})</span>
+      <span>${(i.price * i.qty).toLocaleString('ru')} с</span>
+    </div>`).join('');
+  document.getElementById('modalTotal').textContent = Cart.total().toLocaleString('ru') + ' с';
+
+  const msg = encodeURIComponent(buildOrderMessage());
+
+  // WhatsApp: wa.me поддерживает параметр text — сообщение подставляется в поле ввода.
+  document.getElementById('waOrderBtn').href = `https://wa.me/${ADMIN_WHATSAPP}?text=${msg}`;
+
+  // ИСПРАВЛЕНО: раньше здесь была ссылка БЕЗ текста заказа (`https://t.me/${ADMIN_TELEGRAM}`),
+  // поэтому текст в чат Telegram никогда не попадал, хотя в модалке было написано,
+  // что он "уже подставлен". Telegram, как и WhatsApp, поддерживает параметр ?text=
+  // в прямой ссылке на пользователя — теперь он тоже передаётся.
+  document.getElementById('tgOrderBtn').href = `https://t.me/${ADMIN_TELEGRAM}?text=${msg}`;
+
+  document.getElementById('checkoutModal').classList.add('open');
+}
+
+// Подстраховка: дублируем текст заказа в буфер обмена на случай, если конкретная
+// версия Telegram-клиента не подхватит параметр ?text= из ссылки. Не блокирует переход
+// по ссылке (клик продолжает открывать сам чат в Telegram).
+function copyOrderText() {
+  const text = buildOrderMessage();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).catch(() => {});
+  }
+}
+
+function closeModal() {
+  document.getElementById('checkoutModal').classList.remove('open');
+}
+
+async function initCartPage() {
+  await Cart.sync();
+  renderCart();
+}
+initCartPage();
+</script>
+</body>
+</html>

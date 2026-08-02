@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Админ-панель — CLOTH</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header" id="header">
+  <div class="header__inner">
+    <a href="index.html" class="logo">CLOTH</a>
+    <div style="flex:1;display:flex;align-items:center;gap:8px;padding-left:24px">
+      <span style="font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--accent);background:rgba(232,224,48,.1);padding:3px 10px;border-radius:12px">Admin</span>
+    </div>
+    <div class="header__right">
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+      <a href="index.html" class="btn-outline" style="font-size:12px">← На сайт</a>
+      <button onclick="doLogout()" class="btn-outline" style="font-size:12px;cursor:pointer">Выйти</button>
+    </div>
+  </div>
+</header>
+
+<div class="admin-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+    <div style="padding:20px 20px 12px">
+      <div style="font-size:13px;font-weight:600;color:rgba(255,255,255,.7)" id="adminUserName">Загрузка...</div>
+      <div style="font-size:11px;color:rgba(255,255,255,.3);margin-top:2px">Администратор</div>
+    </div>
+    <div style="height:1px;background:rgba(255,255,255,.06);margin:0 20px 16px"></div>
+
+    <div class="admin-sidebar__title">Каталог</div>
+    <button class="admin-nav-item active" onclick="showSection('products', this)">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="m8 21 4-4 4 4"/><path d="M12 17v4"/></svg>
+      Товары
+    </button>
+    <button class="admin-nav-item" onclick="showSection('addProduct', this)">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+      Добавить товар
+    </button>
+
+    <div style="height:1px;background:rgba(255,255,255,.06);margin:16px 20px"></div>
+
+    <div class="admin-sidebar__title">Финансы</div>
+    <button class="admin-nav-item" onclick="showSection('requisites', this)">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+      Реквизиты карты
+    </button>
+
+    <div style="height:1px;background:rgba(255,255,255,.06);margin:16px 20px"></div>
+
+    <div class="admin-sidebar__title">Прочее</div>
+    <button class="admin-nav-item" onclick="showSection('settings', this)">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+      Настройки
+    </button>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="admin-content">
+
+    <!-- ─── PRODUCTS LIST ─────────────────────────────────────────────────── -->
+    <div class="admin-section active" id="section-products">
+      <div class="admin-page-title">Все товары</div>
+
+      <div class="admin-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+          <div class="admin-card__title" style="margin:0">Список товаров</div>
+          <button class="btn-primary" style="font-size:12px;padding:8px 18px" onclick="showSection('addProduct', document.querySelectorAll('.admin-nav-item')[1])">+ Добавить</button>
+        </div>
+
+        <div style="overflow-x:auto">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Фото</th>
+                <th>Название</th>
+                <th>Артикул</th>
+                <th>Категория</th>
+                <th>Пол</th>
+                <th>Цена</th>
+                <th>Статус</th>
+                <th>Действия</th>
+              </tr>
+            </thead>
+            <tbody id="productsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── ADD PRODUCT ───────────────────────────────────────────────────── -->
+    <div class="admin-section" id="section-addProduct">
+      <div class="admin-page-title" id="addProductTitle">Добавить товар</div>
+
+      <div style="display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start" class="admin-form-grid">
+
+        <!-- Left: form -->
+        <div>
+          <div class="admin-card">
+            <div class="admin-card__title">Основная информация</div>
+            <div class="admin-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Название *</label>
+                  <input type="text" id="pName" class="form-input" placeholder="Худи Oversize">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Артикул *</label>
+                  <input type="text" id="pArticle" class="form-input" placeholder="ART-001">
+                  <button onclick="genArticle()" style="margin-top:4px;font-size:11px;background:none;border:none;color:var(--gray);cursor:pointer;padding:0;text-decoration:underline">Сгенерировать</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Описание *</label>
+                <textarea id="pDesc" class="form-input" rows="4" placeholder="Описание товара..."></textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Цена (₽) *</label>
+                  <input type="number" id="pPrice" class="form-input" placeholder="2500">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Старая цена (₽)</label>
+                  <input type="number" id="pOldPrice" class="form-input" placeholder="Оставьте пустым">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Категория</label>
+                  <select id="pCategory" class="form-input" style="cursor:pointer" onchange="onCategoryChange()">
+                    <option value="hoodies">Худи</option>
+                    <option value="tshirts">Футболки</option>
+                    <option value="shirts">Рубашки</option>
+                    <option value="polo">Поло</option>
+                    <option value="pants">Штаны</option>
+                    <option value="jeans">Джинсы</option>
+                    <option value="outerwear">Верхняя одежда</option>
+                    <option value="shoes">Обувь</option>
+                    <option value="underwear">Нижнее белье</option>
+                    <option value="accessories">Аксессуары</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Пол</label>
+                  <select id="pGender" class="form-input" style="cursor:pointer">
+                    <option value="unisex">Унисекс</option>
+                    <option value="men">Мужское</option>
+                    <option value="women">Женское</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Бэдж</label>
+                  <select id="pBadge" class="form-input" style="cursor:pointer">
+                    <option value="">Нет</option>
+                    <option value="new">Новинка</option>
+                    <option value="sale">Sale</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card__title">Размеры</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap" id="sizeSelector"></div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card__title">Состав и материал</div>
+            <div class="admin-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Материал</label>
+                  <input type="text" id="pMaterial" class="form-input" placeholder="100% хлопок">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Уход</label>
+                  <input type="text" id="pCare" class="form-input" placeholder="Стирка 30°C">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: images + save -->
+        <div>
+          <div class="admin-card">
+            <div class="admin-card__title">Фотографии</div>
+            <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="handleDrop(event)">
+              <div class="upload-zone__icon">📸</div>
+              <div class="upload-zone__text">Нажмите или перетащите фото</div>
+              <div class="upload-zone__sub">JPG, PNG до 5 МБ. Первое фото — обложка</div>
+            </div>
+            <input type="file" id="fileInput" multiple accept="image/*" style="display:none" onchange="handleFiles(this.files)">
+            <div class="upload-previews" id="uploadPreviews"></div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card__title">Публикация</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+              <span style="font-size:14px">Статус</span>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+                <span style="font-size:13px;color:var(--gray)" id="statusLabel">Активен</span>
+                <div style="position:relative;width:40px;height:22px">
+                  <input type="checkbox" id="pStatus" checked style="opacity:0;width:0;height:0;position:absolute" onchange="document.getElementById('statusLabel').textContent=this.checked?'Активен':'Скрыт'">
+                  <span onclick="document.getElementById('pStatus').click()" style="position:absolute;cursor:pointer;inset:0;background:var(--black);border-radius:11px;transition:.2s" id="toggleBg"></span>
+                  <span id="toggleDot" style="position:absolute;left:3px;top:3px;width:16px;height:16px;background:var(--accent);border-radius:50%;transition:.2s;pointer-events:none"></span>
+                </div>
+              </label>
+            </div>
+            <button class="btn-accent" onclick="saveProduct()" id="saveProductBtn">Сохранить товар</button>
+            <button onclick="resetProductForm()" style="width:100%;margin-top:8px;padding:10px;background:none;border:1.5px solid var(--light);border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Очистить форму</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── REQUISITES ─────────────────────────────────────────────────────── -->
+    <div class="admin-section" id="section-requisites">
+      <div class="admin-page-title">Реквизиты карты</div>
+
+      <div class="admin-card" style="max-width:560px">
+        <div class="admin-card__title">Данные для оплаты переводом</div>
+        <p style="font-size:13px;color:var(--gray);margin-bottom:24px;line-height:1.6">
+          Эти данные показываются клиентам при выборе оплаты переводом. Обновляй их сразу при смене карты.
+        </p>
+
+        <div class="admin-form">
+          <div class="form-group">
+            <label class="form-label">Банк</label>
+            <input type="text" id="reqBank" class="form-input" placeholder="Mbank / Optima / Деньги" value="">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Номер карты</label>
+            <input type="text" id="reqCard" class="form-input" placeholder="0000 0000 0000 0000" maxlength="19"
+              oninput="this.value=this.value.replace(/\D/g,'').replace(/(.{4})/g,'$1 ').trim()" value="">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Имя держателя карты</label>
+            <input type="text" id="reqHolder" class="form-input" placeholder="ALIBEK UMETOV" style="text-transform:uppercase"
+              oninput="this.value=this.value.toUpperCase()">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Телефон (для M-Bank и т.д.)</label>
+            <input type="tel" id="reqPhone" class="form-input" placeholder="+996 XXX XXX XXX">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Комментарий для клиента</label>
+            <textarea id="reqComment" class="form-input" rows="2" placeholder="Напишите «Оплата заказ №XXX» в комментарии"></textarea>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:8px">
+          <button class="btn-accent" style="flex:1" onclick="saveRequisites()">Сохранить</button>
+          <button onclick="loadRequisitesForm()" style="flex:1;padding:14px;background:none;border:1.5px solid var(--light);border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit;font-weight:600">Отменить</button>
+        </div>
+
+        <div style="margin-top:20px;padding:16px;background:#f8f7f3;border-radius:4px">
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--gray);margin-bottom:8px">Предпросмотр (как видит клиент)</div>
+          <div id="reqPreview" style="font-size:14px;line-height:1.8;color:#333"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── SETTINGS ──────────────────────────────────────────────────────── -->
+    <div class="admin-section" id="section-settings">
+      <div class="admin-page-title">Настройки</div>
+      <div class="admin-card" style="max-width:480px">
+        <div class="admin-card__title">Контакты магазина</div>
+        <div class="admin-form">
+          <div class="form-group">
+            <label class="form-label">Telegram-канал</label>
+            <input type="text" id="settingsTg" class="form-input" placeholder="https://t.me/yourshop">
+          </div>
+          <div class="form-group">
+            <label class="form-label">WhatsApp</label>
+            <input type="text" id="settingsWa" class="form-input" placeholder="https://wa.me/996XXXXXXXXX">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Instagram</label>
+            <input type="text" id="settingsIg" class="form-input" placeholder="https://instagram.com/yourshop">
+          </div>
+        </div>
+        <button class="btn-accent" style="margin-top:8px" onclick="saveSettings()">Сохранить</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="admin-overlay" id="adminOverlay" onclick="closeMobileMenu()"></div>
+
+<script>
+  function toggleMobileMenu() {
+    document.querySelector('.admin-sidebar').classList.toggle('mobile-open');
+    document.getElementById('adminOverlay').classList.toggle('active');
+  }
+  function closeMobileMenu() {
+    document.querySelector('.admin-sidebar').classList.remove('mobile-open');
+    document.getElementById('adminOverlay').classList.remove('active');
+  }
+</script>
+
+<script>
+  // Мобильное меню: открытие и закрытие по кнопке бургер
+  const burgerBtn = document.getElementById('burger');
+  const mobileNav = document.getElementById('nav');
+  
+  if (burgerBtn && mobileNav) {
+    burgerBtn.addEventListener('click', () => {
+      mobileNav.classList.toggle('open');
+    });
+
+    // Закрываем меню, если кликнули на любой пункт меню (например, "Каталог")
+    mobileNav.querySelectorAll('.nav__link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+      });
+    });
+  }
+</script>
+
+<script src="app.js"></script>
+<script>
+
+function dataURLtoBlob(dataurl) {
+    var arr = dataurl.split(','), 
+        mime = arr[0].match(/:(.*?);/)[1],
+        bstr = atob(arr[1]), 
+        n = bstr.length, 
+        u8arr = new Uint8Array(n);
+    while(n--){
+        u8arr[n] = bstr.charCodeAt(n);
+    }
+    return new Blob([u8arr], {type: mime});
+}
+
+
+/* ─── AUTH GUARD ─────────────────────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  const user = Auth.getUser();
+  if (!user || !Auth.isAdmin(user)) {
+    window.location.href = 'auth.html';
+    return;
+  }
+  document.getElementById('adminUserName').textContent = `${user.firstName || ''} ${user.lastName || ''}`.trim() || 'Администратор';
+  loadProductsTable();
+  loadRequisitesForm();
+  renderSizeSelector(getSizeSetForCategory('hoodies')); // размеры для формы по умолчанию
+  initToggle();
+});
+
+function doLogout() { Auth.logout(); }
+
+/* ─── NAVIGATION ─────────────────────────────────────────────────────────── */
+function showSection(name, btn) {
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.admin-nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById(`section-${name}`).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+/* ─── PRODUCTS TABLE (ЗАГРУЗКА ИЗ БД) ────────────────────────────────────── */
+async function loadProductsTable() {
+  const tbody = document.getElementById('productsTableBody');
+  tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--gray);padding:32px">Загрузка...</td></tr>';
+  
+  try {
+    // Загружаем до 100 товаров с бэкенда
+    const data = await apiFetch('/api/v1/products?size=100');
+    const products = data.content || data;
+
+    if (!products.length) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--gray);padding:32px">Товаров нет</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = products.map(p => `
+      <tr>
+        <td><div class="table-img" style="background:${p.image ? `url('${API}${p.image}') center/cover` : '#ddd'};width:40px;height:52px;border-radius:2px"></div></td>
+        <td><b style="font-size:14px">${p.name}</b></td>
+        <td style="color:var(--gray);font-size:13px">${p.uuid || p.article || '—'}</td>
+        <td style="font-size:13px">${catLabel(p.category)}</td>
+        <td style="font-size:13px">${genderLabel(p.gender)}</td>
+        <td style="font-weight:600">${p.salePrice.toLocaleString('ru')} ₽</td>
+        <td><span class="badge badge--active">Активен</span></td>
+        <td>
+          <div class="table-actions">
+            <button class="table-btn table-btn--edit" onclick="editProduct(${p.id})">Ред.</button>
+            <button class="table-btn table-btn--del" onclick="deleteProduct(${p.id})">Удал.</button>
+          </div>
+        </td>
+      </tr>`).join('');
+  } catch (e) {
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:red;padding:32px">Ошибка загрузки: ${e.message}</td></tr>`;
+  }
+}
+
+function catLabel(cat) {
+  return {
+    hoodies:'Худи', tshirts:'Футболки', shirts:'Рубашки', polo:'Поло',
+    pants:'Штаны', jeans:'Джинсы', outerwear:'Верхняя одежда',
+    shoes:'Обувь', underwear:'Нижнее белье', accessories:'Аксессуары'
+  }[cat] || cat || '—';
+}
+
+function genderLabel(g) {
+  return { men: 'Мужское', women: 'Женское', unisex: 'Унисекс' }[g] || 'Унисекс';
+}
+
+/* ─── DELETE PRODUCT ──────────────────────────────────────────────────────── */
+async function deleteProduct(id) {
+  if (!confirm('Удалить товар?')) return;
+  try {
+    await apiFetch(`/api/v1/products/${id}`, { method: 'DELETE' });
+    showToast('Товар удалён');
+    loadProductsTable(); // Перезагружаем таблицу из БД
+  } catch (e) {
+    showToast(e.message, 'error');
+  }
+}
+
+/* ─── EDIT PRODUCT (Заполнение формы) ────────────────────────────────────── */
+async function editProduct(id) {
+  try {
+    const p = await apiFetch(`/api/v1/products/${id}`);
+    editingId = p.id;
+    
+    document.getElementById('addProductTitle').textContent = 'Редактировать товар';
+    document.getElementById('saveProductBtn').textContent = 'Обновить товар';
+    
+    document.getElementById('pName').value = p.name;
+    document.getElementById('pArticle').value = p.article;
+    document.getElementById('pDesc').value = p.description;
+    document.getElementById('pPrice').value = p.salePrice;
+    document.getElementById('pOldPrice').value = p.oldPrice || '';
+    document.getElementById('pCategory').value = p.category;
+    document.getElementById('pGender').value = p.gender || 'unisex';
+    document.getElementById('pBadge').value = p.badge || '';
+    document.getElementById('pMaterial').value = p.material || '';
+
+    // Sizes — рендерим сетку под категорию товара и сразу отмечаем сохранённые размеры
+    renderSizeSelector(getSizeSetForCategory(p.category), p.sizes || []);
+
+    // Images
+    uploadedImages = (p.imageUrls || []).map(u => API + u);
+    renderPreviews();
+
+    showSection('addProduct', document.querySelectorAll('.admin-nav-item')[1]);
+  } catch (e) {
+    showToast(e.message, 'error');
+  }
+}
+
+/* ─── ADD/UPDATE PRODUCT FORM ────────────────────────────────────────────── */
+let editingId = null;
+let uploadedImages = []; // храним base64 для предпросмотра и новых файлов
+
+function genArticle() {
+  document.getElementById('pArticle').value = 'ART-' + Math.random().toString(36).substr(2,6).toUpperCase();
+}
+
+/* ─── SIZE SETS BY CATEGORY ───────────────────────────────────────────────── */
+const SIZE_SETS = {
+  shoes: Array.from({ length: 48 - 34 + 1 }, (_, i) => String(34 + i)), // "34".."48"
+  accessories: ['ONE SIZE', 'S/M', 'M/L'],
+  default: ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'ONE SIZE']
+};
+
+function getSizeSetForCategory(category) {
+  return SIZE_SETS[category] || SIZE_SETS.default;
+}
+
+function renderSizeSelector(sizes, checkedSizes = []) {
+  const container = document.getElementById('sizeSelector');
+  container.innerHTML = sizes.map(s => `
+    <label class="size-check" data-size="${s}">
+      <input type="checkbox" value="${s}" style="display:none" ${checkedSizes.includes(s) ? 'checked' : ''}>
+      <span class="size-btn ${checkedSizes.includes(s) ? 'active' : ''}" style="cursor:pointer${s.length > 2 ? ';font-size:11px' : ''}">${s}</span>
+    </label>
+  `).join('');
+
+  container.querySelectorAll('.size-check').forEach(label => {
+    label.addEventListener('click', () => {
+      const cb = label.querySelector('input');
+      const btn = label.querySelector('.size-btn');
+      cb.checked = !cb.checked;
+      btn.classList.toggle('active', cb.checked);
+    });
+  });
+}
+
+function onCategoryChange() {
+  const category = document.getElementById('pCategory').value;
+  renderSizeSelector(getSizeSetForCategory(category)); // сброс выбора при смене категории
+}
+
+function initToggle() {
+  const cb = document.getElementById('pStatus');
+  const dot = document.getElementById('toggleDot');
+  const bg = document.getElementById('toggleBg');
+  cb.addEventListener('change', () => {
+    dot.style.left = cb.checked ? '21px' : '3px';
+    bg.style.background = cb.checked ? 'var(--black)' : '#555';
+  });
+}
+
+function handleFiles(files) {
+  Array.from(files).forEach(file => {
+    if (!file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      uploadedImages.push(e.target.result);
+      renderPreviews();
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function handleDrop(event) {
+  event.preventDefault();
+  document.getElementById('uploadZone').classList.remove('drag-over');
+  handleFiles(event.dataTransfer.files);
+}
+
+function renderPreviews() {
+  document.getElementById('uploadPreviews').innerHTML = uploadedImages.map((src, i) => `
+    <div class="upload-preview">
+      <img src="${src}" alt="">
+      <div class="upload-preview__del" onclick="removePreview(${i})">×</div>
+      ${i === 0 ? '<div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.5);color:#fff;font-size:9px;text-align:center;padding:2px">Обложка</div>' : ''}
+    </div>`).join('');
+}
+
+function removePreview(i) {
+  uploadedImages.splice(i, 1);
+  renderPreviews();
+}
+
+// Оставляем только ОДНУ правильную функцию конвертации (вне saveProduct)
+function dataURLtoBlob(dataurl) {
+  var arr = dataurl.split(','), 
+      mime = arr[0].match(/:(.*?);/)[1],
+      bstr = atob(arr[1]), 
+      n = bstr.length, 
+      u8arr = new Uint8Array(n);
+  while(n--){
+    u8arr[n] = bstr.charCodeAt(n);
+  }
+  return new Blob([u8arr], {type: mime});
+}
+
+async function saveProduct() {
+  const name     = document.getElementById('pName').value.trim();
+  const article  = document.getElementById('pArticle').value.trim();
+  const desc     = document.getElementById('pDesc').value.trim();
+  const price    = parseFloat(document.getElementById('pPrice').value);
+  const oldPrice = parseFloat(document.getElementById('pOldPrice').value) || null;
+  const category = document.getElementById('pCategory').value;
+  const gender   = document.getElementById('pGender').value;
+  const badge    = document.getElementById('pBadge').value || null;
+  const material = document.getElementById('pMaterial').value.trim();
+
+  if (!name || !article || !desc || !price) {
+    showToast('Заполните обязательные поля (*)', 'error'); return;
+  }
+
+  const sizes = [...document.querySelectorAll('#sizeSelector input:checked')].map(c => c.value);
+  if (!sizes.length) { showToast('Выберите хотя бы один размер', 'error'); return; }
+
+  const dataObj = {
+    name: name,
+    article: article,
+    description: desc,
+    salePrice: price,
+    oldPrice: oldPrice,
+    category: category,
+    gender: gender,
+    badge: badge,
+    material: material,
+    sizes: sizes
+  };
+
+  const formData = new FormData();
+  formData.append('data', JSON.stringify(dataObj));
+
+  // Конвертируем и добавляем только новые картинки (base64)
+  const newImages = uploadedImages.filter(img => img.startsWith('data:')); 
+  newImages.forEach((img, i) => {
+    const blob = dataURLtoBlob(img); // Теперь функция точно найдется
+    formData.append('images', blob, `image_${i}.jpg`);
+  });
+
+  try {
+    let url = '/api/v1/products';
+    let method = 'POST';
+    
+    if (editingId) {
+      url = `/api/v1/products/${editingId}`;
+      method = 'PUT';
+    }
+
+    await apiFetch(url, { method, body: formData });
+    
+    showToast(editingId ? 'Товар обновлён' : 'Товар добавлен', 'success');
+    resetProductForm();
+    loadProductsTable(); 
+    showSection('products', document.querySelector('.admin-nav-item'));
+  } catch (e) {
+    showToast(e.message, 'error');
+  }
+}
+
+function resetProductForm() {
+  editingId = null;
+  uploadedImages = [];
+  ['pName','pArticle','pDesc','pPrice','pOldPrice','pMaterial','pCare'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('pCategory').value = 'hoodies';
+  document.getElementById('pGender').value = 'unisex';
+  document.getElementById('pBadge').value = '';
+  renderSizeSelector(getSizeSetForCategory('hoodies'));
+  renderPreviews();
+  document.getElementById('addProductTitle').textContent = 'Добавить товар';
+  document.getElementById('saveProductBtn').textContent = 'Сохранить товар';
+}
+
+/* ─── REQUISITES (Оставляю в localStorage, т.к. API для этого нет) ───────── */
+function loadRequisitesForm() {
+  const req = JSON.parse(localStorage.getItem('requisites') || 'null');
+  if (!req) { updateReqPreview(null); return; }
+  document.getElementById('reqBank').value    = req.bank    || '';
+  document.getElementById('reqCard').value    = req.cardNumber || '';
+  document.getElementById('reqHolder').value  = req.holder  || '';
+  document.getElementById('reqPhone').value   = req.phone   || '';
+  document.getElementById('reqComment').value = req.comment || '';
+  updateReqPreview(req);
+}
+
+function saveRequisites() {
+  const req = {
+    bank:       document.getElementById('reqBank').value.trim(),
+    cardNumber: document.getElementById('reqCard').value.trim(),
+    holder:     document.getElementById('reqHolder').value.trim(),
+    phone:      document.getElementById('reqPhone').value.trim(),
+    comment:    document.getElementById('reqComment').value.trim(),
+  };
+  if (!req.bank || !req.cardNumber) { showToast('Заполните банк и номер карты', 'error'); return; }
+  localStorage.setItem('requisites', JSON.stringify(req));
+  updateReqPreview(req);
+  showToast('Реквизиты сохранены', 'success');
+}
+
+function updateReqPreview(req) {
+  const el = document.getElementById('reqPreview');
+  if (!req || !req.cardNumber) { el.textContent = 'Реквизиты не заполнены'; return; }
+  el.innerHTML = `<b>${req.bank}</b><br>Номер карты: <b>${req.cardNumber}</b><br>Получатель: <b>${req.holder}</b>${req.comment ? '<br><br><i>' + req.comment + '</i>' : ''}`;
+}
+
+['reqBank','reqCard','reqHolder','reqComment'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', () => {
+    updateReqPreview({
+      bank: document.getElementById('reqBank').value,
+      cardNumber: document.getElementById('reqCard').value,
+      holder: document.getElementById('reqHolder').value,
+      comment: document.getElementById('reqComment').value,
+    });
+  });
+});
+
+/* ─── SETTINGS (Оставляю в localStorage) ─────────────────────────────────── */
+function saveSettings() {
+  const settings = {
+    telegram:  document.getElementById('settingsTg').value.trim(),
+    whatsapp:  document.getElementById('settingsWa').value.trim(),
+    instagram: document.getElementById('settingsIg').value.trim(),
+  };
+  localStorage.setItem('shopSettings', JSON.stringify(settings));
+  showToast('Настройки сохранены', 'success');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Товар — CLOTH</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header" id="header">
+  <div class="header__inner">
+    <a href="index.html" class="logo">CLOTH</a>
+    <nav class="nav" id="nav">
+      <a href="catalog.html" class="nav__link">Каталог</a>
+      <a href="catalog.html?gender=men" class="nav__link">Мужское</a>
+      <a href="catalog.html?gender=women" class="nav__link">Женское</a>
+      <a href="#" class="nav__link nav__link--dropdown" id="catBtn">Категории <span class="arrow">▾</span></a>
+    </nav>
+    <div class="header__right">
+      <button class="icon-btn" onclick="openSearch()">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <a href="cart.html" class="icon-btn cart-icon">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <a href="auth.html" class="btn-outline" id="authBtn">Войти</a>
+    </div>
+    <button class="burger" id="burger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="cat-dropdown" id="catDropdown">
+    <div class="cat-dropdown__inner">
+      <a href="catalog.html?cat=hoodies" class="cat-item">Худи</a>
+      <a href="catalog.html?cat=tshirts" class="cat-item">Футболки</a>
+      <a href="catalog.html?cat=pants" class="cat-item">Штаны</a>
+      <a href="catalog.html?cat=outerwear" class="cat-item">Верхняя одежда</a>
+      <a href="catalog.html?cat=accessories" class="cat-item">Аксессуары</a>
+      <a href="catalog.html?cat=sale" class="cat-item cat-item--sale">Sale</a>
+    </div>
+  </div>
+</header>
+
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <input type="text" class="search-input" id="searchInput" placeholder="Поиск товаров...">
+    <button class="search-close" onclick="closeSearch()">✕</button>
+  </div>
+  <div class="search-results" id="searchResults"></div>
+</div>
+
+<main class="product-page">
+  <div class="container">
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+      <a href="index.html">Главная</a>
+      <span>→</span>
+      <a href="catalog.html">Каталог</a>
+      <span>→</span>
+      <span id="breadcrumbName">...</span>
+    </div>
+
+    <div class="product-layout">
+      <!-- GALLERY -->
+      <div class="product-gallery">
+        <div class="gallery-main">
+          <div class="gallery-main__img" id="mainImg"></div>
+        </div>
+        <div class="gallery-thumbs" id="thumbs"></div>
+      </div>
+
+      <!-- INFO -->
+      <div class="product-info">
+        <div class="product-article" id="productArticle"></div>
+        <h1 class="product-title" id="productName">...</h1>
+        <div id="oldPriceEl"></div>
+        <div class="product-price" id="productPrice"></div>
+        <hr class="product-divider">
+
+        <!-- SIZE PICKER -->
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <span class="size-label">Выберите размер</span>
+
+          </div>
+          <div class="size-picker" id="sizePicker"></div>
+        </div>
+
+        <!-- ADD TO CART -->
+        <button class="add-to-cart-btn" onclick="addToCart()">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Добавить в корзину
+        </button>
+
+        <div style="display:flex;gap:12px;margin-bottom:28px">
+          <a href="https://t.me/arbuzfreak" style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border:1.5px solid var(--light);border-radius:4px;font-size:13px;color:var(--gray);transition:.2s;font-weight:500" onmouseover="this.style.borderColor='#0088cc';this.style.color='#0088cc'" onmouseout="this.style.borderColor='var(--light)';this.style.color='var(--gray)'">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            Задать вопрос
+          </a>
+          <a href="https://wa.me/79289004089" style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border:1.5px solid var(--light);border-radius:4px;font-size:13px;color:var(--gray);transition:.2s;font-weight:500" onmouseover="this.style.borderColor='#25d366';this.style.color='#25d366'" onmouseout="this.style.borderColor='var(--light)';this.style.color='var(--gray)'">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            WhatsApp
+          </a>
+        </div>
+
+        <!-- ACCORDION -->
+        <div class="accordion">
+          <div class="accordion-item">
+            <button class="accordion-btn">Описание <span class="accordion-icon">+</span></button>
+            <div class="accordion-content"><div class="accordion-content-inner" id="productDesc">—</div></div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-btn">Состав и уход <span class="accordion-icon">+</span></button>
+            <div class="accordion-content"><div class="accordion-content-inner" id="productMaterial">—</div></div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-btn">Доставка и оплата <span class="accordion-icon">+</span></button>
+            <div class="accordion-content">
+              <div class="accordion-content-inner">
+                Доставка по Бишкеку — 1–2 дня.<br>
+                По Кыргызстану — 3–5 дней.<br><br>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RELATED -->
+    <div style="margin-top:64px">
+      <div class="section__head">
+        <h2 class="section__title">Похожие товары</h2>
+      </div>
+      <div class="products-grid" id="related"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="index.html" class="logo">CLOTH</a>
+        <p class="footer__tagline">Носи своё.</p>
+        <div class="footer__socials">
+          <a href="https://www.instagram.com/mrluvlace?igsh=NXlsdHpnYXZpeTdm" class="social-btn" aria-label="Instagram" target="_blank">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://t.me/alastorekg" class="social-btn" aria-label="Telegram">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          </a>
+          <a href="https://wa.me/79289004089" class="social-btn" aria-label="WhatsApp">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h4 class="footer__col-title">Магазин</h4>
+          <a href="catalog.html" class="footer__link">Каталог</a>
+          <a href="catalog.html?cat=sale" class="footer__link">Sale</a>
+          <a href="catalog.html?cat=new" class="footer__link">Новинки</a>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Поддержка</h4>
+          <a href="https://t.me/arbuzfreak" class="footer__link">Telegram</a>
+          <a href="https://wa.me/79289004089" class="footer__link">WhatsApp</a>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Информация</h4>
+          <a href="#" class="footer__link" onclick="openInfoModal('terms');return false;">Условия использования</a>
+          <a href="#" class="footer__link" onclick="openInfoModal('privacy');return false;">Политика конфиденциальности</a>
+          <a href="#" class="footer__link" onclick="openInfoModal('delivery');return false;">Доставка и оплата</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2026 CLOTH. Все права защищены.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Мобильное меню для страницы Каталог
+  const burgerBtn = document.getElementById('burger');
+  const mobileNav = document.getElementById('nav');
+  const catBtn = document.getElementById('catBtn');
+  const catDrop = document.getElementById('catDropdown');
+
+  function closeMobileMenu() {
+    if (mobileNav) mobileNav.classList.remove('open');
+    if (catDrop) catDrop.classList.remove('open');
+  }
+
+  // Кнопка бургер (открыть/закрыть)
+  burgerBtn?.addEventListener('click', () => {
+    if (mobileNav?.classList.contains('open')) {
+      closeMobileMenu();
+    } else {
+      closeMobileMenu(); 
+      mobileNav?.classList.add('open'); 
+    }
+  });
+
+  // Кнопка "Категории" (скрывает основной список, показывает подменю)
+  catBtn?.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const isOpen = catDrop?.classList.contains('open');
+    closeMobileMenu(); // Закрываем всё
+    
+    if (!isOpen) {
+      mobileNav?.classList.add('open'); // Оставляем черный фон открытым
+      catDrop?.classList.add('open');       // Показываем категории
+    }
+  });
+
+  // Обычные ссылки (Каталог, Мужское, Женское, О нас) - просто закрывают меню
+  mobileNav?.querySelectorAll('.nav__link:not(.nav__link--dropdown)').forEach(link => {
+    link.addEventListener('click', closeMobileMenu);
+  });
+</script>
+
+<script src="app.js"></script>
+<script>
+const params = new URLSearchParams(location.search);
+const productId = parseInt(params.get('id'));
+let product = null;
+let selectedSize = '';   // выбранный размер (или "" если у товара нет размеров)
+
+async function initPage() {
+  try {
+    const p = await apiFetch(`/api/v1/products/${productId}`);
+    product = {
+      id: p.id,
+      uuid: p.uuid,
+      name: p.name,
+      price: p.salePrice,
+      oldPrice: p.oldPrice,
+      image: p.image ? API + p.image : null,
+      imageUrls: (p.imageUrls || []).map(u => API + u),
+      desc: p.description,
+      material: p.material,
+      sizes: p.sizes || []
+    };
+    initProduct();
+
+    const all = await loadProducts({ size: 8 });
+    renderProducts(all.filter(x => x.id !== product.id).slice(0, 4), 'related');
+  } catch (e) {
+    document.getElementById('productName').textContent = 'Товар не найден';
+  }
+}
+
+function initProduct() {
+  document.title = `${product.name} — CLOTH`;
+  document.getElementById('breadcrumbName').textContent = product.name;
+  document.getElementById('productName').textContent = product.name;
+  document.getElementById('productArticle').textContent = `Арт. ${product.uuid}`;
+  document.getElementById('productPrice').textContent = product.price.toLocaleString('ru') + ' с';
+  document.getElementById('productDesc').textContent = product.desc || 'Описание отсутствует.';
+  document.getElementById('productMaterial').textContent = product.material
+    ? `Материал: ${product.material}. Машинная стирка 30°C.`
+    : 'Информация о составе отсутствует.';
+
+  if (product.oldPrice) {
+    document.getElementById('oldPriceEl').innerHTML =
+      `<div class="product-price-old">${product.oldPrice.toLocaleString('ru')} с</div>`;
+  }
+
+  // Gallery
+  const imgs = product.imageUrls.length ? product.imageUrls : ['#d0ccc4','#c4c8cc','#ccc4c0','#c8ccd0'];
+  document.getElementById('mainImg').style.background =
+    imgs[0].startsWith('http') ? `url('${imgs[0]}') center/cover` : imgs[0];
+
+  document.getElementById('thumbs').innerHTML = imgs.map((src, i) => {
+    const style = src.startsWith('http') ? `background:url('${src}') center/cover` : `background:${src}`;
+    return `<div class="gallery-thumb ${i===0?'active':''}" onclick="setMainImg('${src}', this)">
+      <div class="gallery-thumb__img" style="${style}"></div>
+    </div>`;
+  }).join('');
+
+  // Sizes — обязательный выбор для товаров с размерами
+  if (product.sizes.length) {
+    document.getElementById('sizePicker').innerHTML = product.sizes.map(s =>
+      `<button class="size-btn" onclick="selectSize('${s}', this)">${s}</button>`).join('');
+
+    // Если размер один — выбираем автоматически
+    if (product.sizes.length === 1) {
+      selectedSize = product.sizes[0];
+      const only = document.querySelector('#sizePicker .size-btn');
+      if (only) only.classList.add('active');
+    }
+  } else {
+    selectedSize = '';
+    document.getElementById('sizePicker').parentElement.style.display = 'none';
+  }
+}
+
+function setMainImg(src, thumb) {
+  const style = src.startsWith('http') ? `url('${src}') center/cover` : src;
+  document.getElementById('mainImg').style.background = style;
+  document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+  thumb.classList.add('active');
+}
+
+function selectSize(size, btn) {
+  selectedSize = size;
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function addToCart() {
+  // Если у товара есть размеры — требуем выбрать
+  if (product.sizes.length && !selectedSize) {
+    showToast('Выберите размер', 'error');
+    return;
+  }
+  Cart.add(product.id, selectedSize);
+}
+
+initPage();
+</script>
+</body>
+</html>

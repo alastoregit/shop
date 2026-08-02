@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Каталог — CLOTH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER (same as index) -->
+<header class="header" id="header">
+  <div class="header__inner">
+    <a href="index.html" class="logo">CLOTH</a>
+    <nav class="nav" id="nav">
+      <a href="catalog.html" class="nav__link nav__link--active">Каталог</a>
+      <a href="catalog.html?gender=men" class="nav__link">Мужское</a>
+      <a href="catalog.html?gender=women" class="nav__link">Женское</a>
+      <a href="#" class="nav__link nav__link--dropdown" id="catBtn">Категории <span class="arrow">▾</span></a>
+      <a href="index.html#about" class="nav__link">О нас</a>
+    </nav>
+    <div class="header__right">
+      <button class="icon-btn" onclick="openSearch()">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <a href="cart.html" class="icon-btn cart-icon">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <a href="auth.html" class="btn-outline" id="authBtn">Войти</a>
+    </div>
+    <button class="burger" id="burger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="cat-dropdown" id="catDropdown">
+    <div class="cat-dropdown__inner">
+      <a href="catalog.html?cat=hoodies" class="cat-item">Худи</a>
+      <a href="catalog.html?cat=tshirts" class="cat-item">Футболки</a>
+      <a href="catalog.html?cat=shirts" class="cat-item">Рубашки</a>
+      <a href="catalog.html?cat=polo" class="cat-item">Поло</a>
+      <a href="catalog.html?cat=pants" class="cat-item">Штаны</a>
+      <a href="catalog.html?cat=jeans" class="cat-item">Джинсы</a>
+      <a href="catalog.html?cat=outerwear" class="cat-item">Верхняя одежда</a>
+      <a href="catalog.html?cat=shoes" class="cat-item">Обувь</a>
+      <a href="catalog.html?cat=underwear" class="cat-item">Нижнее белье</a>
+      <a href="catalog.html?cat=accessories" class="cat-item">Аксессуары</a>
+      <a href="catalog.html?cat=sale" class="cat-item cat-item--sale">Sale</a>
+    </div>
+  </div>
+</header>
+
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <input type="text" class="search-input" id="searchInput" placeholder="Поиск товаров...">
+    <button class="search-close" onclick="closeSearch()">✕</button>
+  </div>
+  <div class="search-results" id="searchResults"></div>
+</div>
+
+<!-- CATALOG HERO -->
+<section class="catalog-hero">
+  <div class="container">
+    <h1 class="catalog-hero__title" id="catalogTitle">Каталог</h1>
+  </div>
+</section>
+<!-- CATALOG LAYOUT -->
+<div class="container">
+  <div class="catalog-layout">
+
+    <!-- FILTERS -->
+    <aside class="filters">
+      <div class="filter-group">
+        <div class="filter-group__title">Пол</div>
+        <div class="filter-options">
+          <label class="filter-option"><input type="checkbox" data-filter="gender" value="men"><span class="filter-option__box"></span><span class="filter-option__label">Мужское</span></label>
+          <label class="filter-option"><input type="checkbox" data-filter="gender" value="women"><span class="filter-option__box"></span><span class="filter-option__label">Женское</span></label>
+          <label class="filter-option"><input type="checkbox" data-filter="gender" value="unisex"><span class="filter-option__box"></span><span class="filter-option__label">Унисекс</span></label>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group__title">Категория</div>
+        <div class="filter-options">
+          <label class="filter-option"><input type="checkbox" data-filter="cat" value="hoodies"><span class="filter-option__box"></span><span class="filter-option__label">Худи</span></label>
+          <label class="filter-option"><input type="checkbox" data-filter="cat" value="tshirts"><span class="filter-option__box"></span><span class="filter-option__label">Футболки</span></label>
+          <label class="filter-option"><input type="checkbox" data-filter="cat" value="shirts"><span class="filter-option__box"></span><span class="filter-option__label">Рубашки</span></label>
+          <label class="filter-option"><input type="checkbox" data-filter="cat" value="polo"><span class="filter-option__box"></span><span class="filter-option__label">Поло</span></label>
+          <label class="filter-option"><input type="checkbox" data-filter="cat" value="pants"><span class="filter-option__box"></span><span class="filter-option__label">Штаны</span></label>
+          <label class="filter-option"><input type="checkbox" data-filter="cat" value="jeans"><span class="filter-option__box"></span><span class="filter-option__label">Джинсы</span></label>
+          <label class="filter-option"><input type="checkbox" data-filter="cat" value="outerwear"><span class="filter-option__box"></span><span class="filter-option__label">Верхняя одежда</span></label>
+          <label class="filter-option"><input type="checkbox" data-filter="cat" value="shoes"><span class="filter-option__box"></span><span class="filter-option__label">Обувь</span></label>
+          <label class="filter-option"><input type="checkbox" data-filter="cat" value="underwear"><span class="filter-option__box"></span><span class="filter-option__label">Нижнее белье</span></label>
+          <label class="filter-option"><input type="checkbox" data-filter="cat" value="accessories"><span class="filter-option__box"></span><span class="filter-option__label">Аксессуары</span></label>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group__title">Размер</div>
+        <div class="filter-options">
+          <label class="filter-option"><input type="checkbox" data-filter="size" value="xs"><span class="filter-option__box"></span><span class="filter-option__label">XS</span></label>
+          <label class="filter-option"><input type="checkbox" data-filter="size" value="s"><span class="filter-option__box"></span><span class="filter-option__label">S</span></label>
+          <label class="filter-option"><input type="checkbox" data-filter="size" value="m"><span class="filter-option__box"></span><span class="filter-option__label">M</span></label>
+          <label class="filter-option"><input type="checkbox" data-filter="size" value="l"><span class="filter-option__box"></span><span class="filter-option__label">L</span></label>
+          <label class="filter-option"><input type="checkbox" data-filter="size" value="xl"><span class="filter-option__box"></span><span class="filter-option__label">XL</span></label>
+          <label class="filter-option"><input type="checkbox" data-filter="size" value="xxl"><span class="filter-option__box"></span><span class="filter-option__label">XXL</span></label>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group__title">Цена, с</div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input type="number" id="priceMin" placeholder="0" style="width:100%;padding:8px;border:1.5px solid var(--light);border-radius:4px;font-size:13px;outline:none">
+          <span style="color:var(--gray)">—</span>
+          <input type="number" id="priceMax" placeholder="99999" style="width:100%;padding:8px;border:1.5px solid var(--light);border-radius:4px;font-size:13px;outline:none">
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group__title">Материал</div>
+        <div class="filter-options">
+          <label class="filter-option"><input type="checkbox" data-filter="material" value="cotton"><span class="filter-option__box"></span><span class="filter-option__label">Хлопок</span></label>
+          <label class="filter-option"><input type="checkbox" data-filter="material" value="polyester"><span class="filter-option__box"></span><span class="filter-option__label">Полиэстер</span></label>
+          <label class="filter-option"><input type="checkbox" data-filter="material" value="fleece"><span class="filter-option__box"></span><span class="filter-option__label">Флис</span></label>
+        </div>
+      </div>
+
+      <button class="btn-dark" onclick="applyFilters()" style="margin-top:8px">Применить</button>
+      <button onclick="resetFilters()" style="width:100%;margin-top:8px;padding:10px;background:none;border:1.5px solid var(--light);border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Сбросить</button>
+    </aside>
+
+    <!-- PRODUCTS -->
+    <div>
+      <div class="sort-bar">
+        <span class="sort-count" id="sortCount">0 товаров</span>
+        <select class="sort-select" id="sortSelect" onchange="applySort()">
+          <option value="new">Сначала новые</option>
+          <option value="price-asc">Цена: по возрастанию</option>
+          <option value="price-desc">Цена: по убыванию</option>
+          <option value="name">По названию</option>
+        </select>
+      </div>
+      <div class="products-grid" id="catalogGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="index.html" class="logo">CLOTH</a>
+        <p class="footer__tagline">Носи своё.</p>
+        <div class="footer__socials">
+          <a href="https://www.instagram.com/mrluvlace?igsh=NXlsdHpnYXZpeTdm" class="social-btn" aria-label="Instagram" target="_blank" rel="noopener">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://t.me/alastorekg" class="social-btn" aria-label="Telegram">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          </a>
+          <a href="https://wa.me/79289004089" class="social-btn" aria-label="WhatsApp">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h4 class="footer__col-title">Магазин</h4>
+          <a href="catalog.html" class="footer__link">Каталог</a>
+          <a href="catalog.html?cat=sale" class="footer__link">Sale</a>
+          <a href="catalog.html?cat=new" class="footer__link">Новинки</a>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Поддержка</h4>
+          <a href="https://t.me/arbuzfreak" class="footer__link">Telegram</a>
+          <a href="https://wa.me/79289004089" class="footer__link">WhatsApp</a>
+        </div>
+        <div class="footer__col">
+          <h4 class="footer__col-title">Информация</h4>
+          <a href="#" class="footer__link" onclick="openInfoModal('terms');return false;">Условия использования</a>
+          <a href="#" class="footer__link" onclick="openInfoModal('privacy');return false;">Политика конфиденциальности</a>
+          <a href="#" class="footer__link" onclick="openInfoModal('delivery');return false;">Доставка и оплата</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2026 CLOTH. Все права защищены.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Мобильное меню для страницы Каталог
+  const burgerBtn = document.getElementById('burger');
+  const mobileNav = document.getElementById('nav');
+  const catBtn = document.getElementById('catBtn');
+  const catDrop = document.getElementById('catDropdown');
+
+  function closeMobileMenu() {
+    if (mobileNav) mobileNav.classList.remove('open');
+    if (catDrop) catDrop.classList.remove('open');
+  }
+
+  // Кнопка бургер (открыть/закрыть)
+  burgerBtn?.addEventListener('click', () => {
+    if (mobileNav?.classList.contains('open')) {
+      closeMobileMenu();
+    } else {
+      closeMobileMenu(); 
+      mobileNav?.classList.add('open'); 
+    }
+  });
+
+  // Кнопка "Категории" (скрывает основной список, показывает подменю)
+  catBtn?.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const isOpen = catDrop?.classList.contains('open');
+    closeMobileMenu(); // Закрываем всё
+    
+    if (!isOpen) {
+      mobileNav?.classList.add('open'); // Оставляем черный фон открытым
+      catDrop?.classList.add('open');       // Показываем категории
+    }
+  });
+
+  // Обычные ссылки (Каталог, Мужское, Женское, О нас) - просто закрывают меню
+  mobileNav?.querySelectorAll('.nav__link:not(.nav__link--dropdown)').forEach(link => {
+    link.addEventListener('click', closeMobileMenu);
+  });
+</script>
+
+<script src="app.js"></script>
+<script>
+let allProducts = [];
+let filtered = [];
+
+async function init() {
+  const params = new URLSearchParams(location.search);
+  const cat = params.get('cat');
+  const gender = params.get('gender');
+  
+  // Загружаем нужную категорию напрямую с бэкенда
+  allProducts = await loadProducts({ size: 1000 });
+  filtered = [...allProducts];
+
+  const titleMap = { 
+  hoodies: 'Худи', tshirts: 'Футболки', shirts: 'Рубашки', polo: 'Поло',
+  pants: 'Штаны', jeans: 'Джинсы', outerwear: 'Верхняя одежда', 
+  shoes: 'Обувь', underwear: 'Нижнее белье', accessories: 'Аксессуары',
+  sale: 'Sale', new: 'Новинки' 
+};
+
+  const genderTitleMap = { men: 'Мужское', women: 'Женское', unisex: 'Унисекс' };
+  
+if (cat) {
+    document.getElementById('catalogTitle').textContent = titleMap[cat] || 'Каталог';
+    if (cat === 'sale') filtered = allProducts.filter(p => p.oldPrice);
+    else if (cat === 'new') filtered = allProducts.filter(p => p.badge === 'new');
+    else filtered = allProducts.filter(p => p.category === cat);
+    
+    const cb = document.querySelector(`input[data-filter="cat"][value="${cat}"]`);
+    if (cb) cb.checked = true;
+  }
+
+  if (gender) {                                              // ← добавили
+    document.getElementById('catalogTitle').textContent = genderTitleMap[gender] || 'Каталог';
+    filtered = filtered.filter(p => p.gender === gender || p.gender === 'unisex');
+    const gcb = document.querySelector(`input[data-filter="gender"][value="${gender}"]`);
+    if (gcb) gcb.checked = true;
+  }
+
+  renderCatalog();
+}
+
+function applyFilters() {
+  const cats = [...document.querySelectorAll('input[data-filter="cat"]:checked')].map(i => i.value);
+  const genders = [...document.querySelectorAll('input[data-filter="gender"]:checked')].map(i => i.value);
+  const sizes = [...document.querySelectorAll('input[data-filter="size"]:checked')].map(i => i.value.toUpperCase());
+  const minP = parseFloat(document.getElementById('priceMin').value) || 0;
+  const maxP = parseFloat(document.getElementById('priceMax').value) || Infinity;
+
+  filtered = allProducts.filter(p => {
+    const catOk = !cats.length || cats.includes(p.category);
+    const genderOk = !genders.length || genders.includes(p.gender) || p.gender === 'unisex';
+    const sizeOk = !sizes.length || p.sizes.some(s => sizes.includes(s));
+    const priceOk = p.price >= minP && p.price <= maxP;
+    return catOk && genderOk && sizeOk && priceOk; 
+  });
+
+  applySort();
+}
+
+function applySort() {
+  const sort = document.getElementById('sortSelect').value;
+  filtered = [...filtered].sort((a, b) => {
+    if (sort === 'price-asc')  return a.price - b.price;
+    if (sort === 'price-desc') return b.price - a.price;
+    if (sort === 'name')       return a.name.localeCompare(b.name);
+    return b.id - a.id;
+  });
+  renderCatalog();
+}
+
+function resetFilters() {
+  document.querySelectorAll('input[type="checkbox"]').forEach(c => c.checked = false);
+  document.getElementById('priceMin').value = '';
+  document.getElementById('priceMax').value = '';
+  filtered = [...allProducts];
+  renderCatalog();
+}
+
+function renderCatalog() {
+  document.getElementById('sortCount').textContent = `${filtered.length} товар${getSuffix(filtered.length)}`;
+  renderProducts(filtered, 'catalogGrid');
+}
+
+function getSuffix(n) {
+  if (n % 100 >= 11 && n % 100 <= 14) return 'ов';
+  const m = n % 10;
+  if (m === 1) return '';
+  if (m >= 2 && m <= 4) return 'а';
+  return 'ов';
+}
+
+init();
+</script>
+</body>
+</html>
